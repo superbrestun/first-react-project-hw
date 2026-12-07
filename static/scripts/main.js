@@ -4,28 +4,20 @@ import React from "react";
 
 let rootContainer = document.querySelector('#root');
 
-const header = React.createElement('h1', {
-    className: 'header'
-}, 'Hello React!');
+//props - константы которые внешне передаються в компонент
 
-ReactDOM.render(header, rootContainer);
+class Header extends React.Component {
+    render() {
+        return React.createElement("h1", {
+            className: "header"
+        }, 'my name is' + this.props.name);
+    }
+}
+
+//пропсы передаються в компонент на этапе создания
 
 ReactDOM.render(
-    React.createElement('div', null),
-    rootContainer
+    React.createElement(Header, {
+        name: "Alex"
+    }), rootContainer
 )
-
-ReactDOM.render(
-    React.createElement('header', {
-        className: 'header'
-        }, null,
-        React.createElement('img', {
-            src: './images/logo.png',
-            alt: 'logo',
-            title: 'kovbasa',
-            width: '60px',
-        }),
-        React.createElement('h1', {}, "Kovbasa")
-        )
-    , rootContainer
-);
